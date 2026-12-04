@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>텅장일기 - 문자만 오면 알아서 쓰는 가계부</title>
+<meta name="description" content="은행·카드 결제 문자를 읽어 내 통장이 어디로 새는지 자동으로 정리해 주는 안드로이드 가계부. 인터넷 권한 없이, 데이터는 내 폰 안에만.">
+<meta property="og:title" content="텅장일기 - 문자만 오면 알아서 쓰는 가계부">
+<meta property="og:description" content="통장이 텅 비기 전에. 결제 문자를 읽어 자동으로 정리하는 안드로이드 가계부.">
+<meta property="og:image" content="https://netscomm.github.io/grandwalletdiary/screenshots/screenshots.png">
+<style>
+  :root { --yellow:#FFC93C; --ink:#3A2E2A; --soft:#6b5f5a; --card:#fffaf0; --red:#C0392B; --blue:#1F5FBF; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+         color:var(--ink); background:#fff; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header { background:var(--yellow); padding:56px 0 40px; }
+  .hero { display:flex; gap:32px; align-items:center; flex-wrap:wrap; }
+  .hero .text { flex:1 1 360px; }
+  .logo { width:120px; height:120px; flex:0 0 auto; }
+  h1 { font-size:44px; margin:0 0 6px; letter-spacing:-1px; }
+  .tag { font-size:21px; margin:0 0 20px; font-weight:600; }
+  .lead { font-size:17px; margin:0 0 24px; color:#4a3d38; }
+  .btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:700;
+         padding:14px 26px; border-radius:999px; font-size:17px; }
+  .btn:hover { background:#000; }
+  .sub { display:block; font-size:13px; margin-top:10px; color:#5a4b44; }
+  section { padding:48px 0; }
+  h2 { font-size:28px; margin:0 0 20px; letter-spacing:-.5px; }
+  .shots img { width:100%; border-radius:14px; box-shadow:0 6px 24px rgba(0,0,0,.12); }
+  .note { font-size:13px; color:var(--soft); margin-top:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid #f1e4c4; border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--soft); font-size:15px; }
+  .emoji { font-size:26px; display:block; margin-bottom:6px; }
+  .privacy { background:#f7f3ea; }
+  .privacy ul, .steps ol { margin:0; padding-left:22px; }
+  .privacy li, .steps li { margin:6px 0; }
+  .warn { background:#fff4f2; border-left:4px solid var(--red); padding:14px 18px; border-radius:8px; margin-top:18px; font-size:15px; }
+  footer { padding:32px 0 48px; color:var(--soft); font-size:13px; text-align:center; }
+  footer a { color:var(--soft); }
+  @media (max-width:600px) { h1 { font-size:36px; } .logo { width:88px; height:88px; } header { padding:40px 0 32px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <svg class="logo" viewBox="14 14 80 80" aria-hidden="true">
+      <rect x="14" y="14" width="80" height="80" rx="20" fill="#FFC93C"/>
+      <path d="M54,44 Q43,39 30,42 L30,76 Q43,73 54,78 Z" fill="#fff" stroke="#3A2E2A" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M54,44 Q65,39 78,42 L78,76 Q65,73 54,78 Z" fill="#fff" stroke="#3A2E2A" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M36,52 L45,48.5 M63,48.5 L72,52" stroke="#3A2E2A" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="42" cy="56" r="2.2" fill="#3A2E2A"/><circle cx="66" cy="56" r="2.2" fill="#3A2E2A"/>
+      <path d="M42,60 Q44,64 44,66 A2,2 0,0 1,40 66 Q40,64 42,60 Z" fill="#4DA3FF"/>
+      <path d="M47,70 Q54,64 61,70" fill="none" stroke="#3A2E2A" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M50,36 l.1,0 M54,33 l.1,0 M58,31.5 l.1,0 M62,31.5 l.1,0 M66,32.5 l.1,0" stroke="#3A2E2A" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="70" cy="30" rx="4" ry="3" fill="#DDEEFF" stroke="#3A2E2A" stroke-width="1.2"/>
+      <ellipse cx="76" cy="29" rx="4" ry="3" fill="#DDEEFF" stroke="#3A2E2A" stroke-width="1.2"/>
+      <ellipse cx="73" cy="34" rx="3.5" ry="3" fill="#3A2E2A"/>
+    </svg>
+    <div class="text">
+      <h1>텅장일기</h1>
+      <p class="tag">월급은 통장을 스쳐 갈 뿐. 어디로 스쳐 갔는지는 알자.</p>
+      <p class="lead">은행·카드 결제 문자가 오면 알아서 받아 적는 안드로이드 가계부예요.
+        직접 입력할 필요도, 계좌를 연결할 필요도 없어요.</p>
+      <a class="btn" href="https://github.com/netscomm/grandwalletdiary/releases/latest">안드로이드 앱 내려받기</a>
+      <span class="sub">무료 · 회원가입 없음 · 인터넷 권한 없음</span>
+    </div>
+  </div>
+</header>
+
+<section class="shots">
+  <div class="wrap">
+    <img src="screenshots/screenshots.png" alt="텅장일기 화면: 월간 달력, 연간 요약, 카테고리 트리맵, 월 추이 그래프">
+    <p class="note">스크린샷은 지어낸 예시 데이터로 찍었어요.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>이런 걸 해 줘요</h2>
+    <div class="grid">
+      <div class="card"><span class="emoji">📩</span><h3>문자만 오면 끝</h3>
+        <p>결제·입출금 문자를 읽어 날짜, 금액, 가게를 자동으로 적어요. 앱을 열기만 하면 최신 상태예요.</p></div>
+      <div class="card"><span class="emoji">🗂️</span><h3>알아서 분류</h3>
+        <p>외식비, 장보기, 아이 교육비처럼 40여 가지 카테고리로 나눠요. 틀린 건 한 번 고치면 다음부터 기억해요.</p></div>
+      <div class="card"><span class="emoji">🟥🟦</span><h3>어디서 새는지 한눈에</h3>
+        <p>증권 앱처럼 네모 박스로 많이 쓴 곳을 보여 주고, 작년·지난달보다 늘었으면 빨강, 줄었으면 파랑이에요.</p></div>
+      <div class="card"><span class="emoji">📈</span><h3>월별 추이</h3>
+        <p>카테고리별로 1년 동안 어떻게 썼는지 그래프로 보고, 손가락으로 훑으면 달마다 금액이 나와요.</p></div>
+      <div class="card"><span class="emoji">🏠</span><h3>생활비만 깔끔하게</h3>
+        <p>부동산, 마이너스통장, 빌려준 돈처럼 생활비가 아닌 돈은 집계에서 빼고 따로 모아 보여요.</p></div>
+      <div class="card"><span class="emoji">🔒</span><h3>지문 잠금 · 이미지 공유</h3>
+        <p>지문으로 잠그고, 이번 달 요약을 이미지 한 장으로 만들어 가족에게 카톡으로 보낼 수 있어요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy">
+  <div class="wrap">
+    <h2>내 돈 이야기는 내 폰 안에만</h2>
+    <ul>
+      <li><b>인터넷 권한이 없는 앱</b>이에요. 문자와 거래 내역을 밖으로 보낼 방법 자체가 없어요.</li>
+      <li>회원가입, 계좌 연동, 공인인증서 모두 필요 없어요.</li>
+      <li>공유 버튼을 눌러 직접 고른 앱(카카오톡 등)으로 보낼 때만 그 이미지가 나가요.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>설치 방법</h2>
+    <ol>
+      <li>위의 <b>앱 내려받기</b>를 누르고, <b>Assets</b>에 있는 <code>.apk</code> 파일을 휴대폰으로 내려받아요.</li>
+      <li>파일을 열고, "출처를 알 수 없는 앱" 설치를 허용해요.</li>
+      <li>Play 프로텍트 경고가 나오면 <b>세부정보 더보기 → 무시하고 설치</b>를 눌러요. Play 스토어를 거치지 않은 앱이라 나오는 경고예요.</li>
+      <li>앱을 열고 <b>문자 읽기 권한</b>을 허용한 뒤, 가계부로 쓸 은행·카드 번호를 켜요.</li>
+    </ol>
+    <div class="warn">
+      아직 개인이 만들어 지인들과 함께 써 보는 단계예요. NH농협 문자로 가장 많이 확인했고, 삼성 휴대폰에서만 시험했어요.
+      다른 은행·카드 문자를 잘못 읽거나 분류가 이상하면 알려 주세요. 고쳐서 다음 버전에 반영할게요.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    텅장일기 · 안드로이드 전용 ·
+    <a href="https://github.com/netscomm/grandwalletdiary/releases">모든 버전</a>
+  </div>
+</footer>
+
+</body>
+</html>
