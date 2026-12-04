@@ -1,10 +1,10 @@
+### ⬇️ [APK 바로 내려받기 (0.3.0)](https://github.com/netscomm/grandwalletdiary/releases/download/v0.3.0/grandwalletdiary-0.3.0.apk)
+
+<sub>휴대폰에서 누르면 바로 내려받아져요. [설치 방법·변경점](https://github.com/netscomm/grandwalletdiary/releases/latest) · [소개 페이지](https://netscomm.github.io/grandwalletdiary/)</sub>
+
 # 텅장일기
 
 은행·카드 결제 문자를 읽어서, 내 통장이 어디로 새는지 자동으로 정리해 주는 안드로이드 가계부 앱입니다.
-
-### 👉 [안드로이드 앱(APK) 내려받기](https://github.com/netscomm/grandwalletdiary/releases/latest)
-
-<sub>링크에서 **Assets**의 `.apk` 파일을 휴대폰으로 받아 설치하세요. 설치 방법은 같은 페이지에 있어요. · [소개 페이지](https://netscomm.github.io/grandwalletdiary/)</sub>
 
 ## 주요 기능
 
