@@ -2,6 +2,10 @@
 
 은행·카드 결제 문자를 읽어서, 내 통장이 어디로 새는지 자동으로 정리해 주는 안드로이드 가계부 앱입니다.
 
+![텅장일기 화면: 월간 달력, 연간 요약, 카테고리 트리맵, 월 추이](screenshots/screenshots.png)
+
+<sub>스크린샷은 지어낸 예시 데이터로 찍었습니다.</sub>
+
 ## 내려받기
 
 **[최신 버전 내려받기](https://github.com/netscomm/grandwalletdiary/releases/latest)**
