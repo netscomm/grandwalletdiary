@@ -15,6 +15,10 @@
          color:var(--ink); background:#fff; line-height:1.65; word-break:keep-all; }
   .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
   header { background:var(--yellow); padding:56px 0 40px; }
+  .topbar { position:sticky; top:0; z-index:10; background:var(--ink); }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:10px; padding-bottom:10px; }
+  .topbar .name { color:#fff; font-weight:700; }
+  .topbar a { background:var(--yellow); color:var(--ink); text-decoration:none; font-weight:800; padding:9px 18px; border-radius:999px; font-size:15px; white-space:nowrap; }
   .hero { display:flex; gap:32px; align-items:center; flex-wrap:wrap; }
   .hero .text { flex:1 1 360px; }
   .logo { width:120px; height:120px; flex:0 0 auto; }
@@ -44,6 +48,8 @@
 </style>
 </head>
 <body>
+
+<div class="topbar"><div class="wrap"><span class="name">텅장일기</span><a href="https://github.com/netscomm/grandwalletdiary/releases/latest">⬇ APK 내려받기</a></div></div>
 
 <header>
   <div class="wrap hero">
