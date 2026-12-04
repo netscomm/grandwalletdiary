@@ -1,4 +1,4 @@
-### ⬇️ [APK 바로 내려받기 (0.3.0)](https://github.com/netscomm/grandwalletdiary/releases/download/v0.3.0/grandwalletdiary-0.3.0.apk)
+### ⬇️ [APK 바로 내려받기 (0.3.1)](https://github.com/netscomm/grandwalletdiary/releases/download/v0.3.1/grandwalletdiary-0.3.1.apk)
 
 <sub>휴대폰에서 누르면 바로 내려받아져요. [설치 방법·변경점](https://github.com/netscomm/grandwalletdiary/releases/latest) · [소개 페이지](https://netscomm.github.io/grandwalletdiary/)</sub>
 
