@@ -1,6 +1,6 @@
-### ⬇️ [APK 바로 내려받기 (0.3.1)](https://github.com/netscomm/grandwalletdiary/releases/download/v0.3.1/grandwalletdiary-0.3.1.apk)
+### ⬇️ [APK 바로 내려받기 (0.3.2)](https://github.com/netscomm/grandwalletdiary/releases/download/v0.3.2/grandwalletdiary-0.3.2.apk)
 
-<sub>휴대폰에서 누르면 바로 내려받아져요. [설치 방법·변경점](https://github.com/netscomm/grandwalletdiary/releases/latest) · [소개 페이지](https://netscomm.github.io/grandwalletdiary/)</sub>
+<sub>휴대폰에서 누르면 바로 내려받아져요. [설치 방법·변경점](https://github.com/netscomm/grandwalletdiary/releases/latest) · [소개 페이지](https://netscomm.github.io/grandwalletdiary/) · [카테고리 분류 규칙](CATEGORIES.md)</sub>
 
 # 텅장일기
 
@@ -8,7 +8,7 @@
 
 ## 주요 기능
 
-- 은행·카드 결제 문자를 읽어 수입과 지출을 자동으로 기록하고 분류
+- 은행·카드 결제 문자를 읽어 수입과 지출을 자동으로 기록하고 분류 ([분류 규칙](CATEGORIES.md))
 - 월간·연간 요약, 대분류·소분류별 지출, 증감을 색으로 보여 주는 트리맵, 월 추이 그래프
 - 거래를 눌러 카테고리 변경, 여러 개를 골라 한 번에 변경, 길게 눌러 원본 문자 보기
 - 부동산·마이너스통장·빌려준 돈처럼 생활비가 아닌 돈은 집계에서 제외
